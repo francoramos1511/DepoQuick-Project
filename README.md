@@ -1,8 +1,8 @@
 # DepoQuick 📦
 
-**DepoQuick** is a full-stack web application designed to manage the reservation and administration of storage units. The system allows users to browse available units, manage reservations, handle promotions, and perform administrative operations through a layered architecture built with **ASP.NET Core** and **Blazor**.
+**DepoQuick** is a full-stack web application designed to manage the reservation and administration of storage units. The system allows clients to search and reserve available storage spaces, while administrators can manage storage units, promotions, and platform information.
 
-The project was developed following **SOLID principles** and modern software engineering practices, focusing on maintainability, scalability, and separation of responsibilities.
+The project was developed following **object-oriented programming principles** and modern software design practices, focusing on maintainability, scalability, and separation of responsibilities.
 
 ---
 
@@ -10,12 +10,12 @@ The project was developed following **SOLID principles** and modern software eng
 
 The application follows a layered architecture composed of:
 
-- **Web Application** – User interface, components, and client-side interaction using Blazor.
-- **Business Logic** – Domain services, business rules, validations, and application workflows.
-- **Data Access** – Entity Framework Core persistence layer and repository-based data access.
-- **Domain** – Core entities, enums, interfaces, and business models.
+- **Presentation Layer** – Blazor components responsible for user interaction and interface rendering.
+- **Business Logic Layer** – Application services, business rules, validations, and workflows.
+- **Data Access Layer** – Entity Framework Core implementation for database persistence.
+- **Domain Layer** – Core business entities, interfaces, enumerations, and domain models.
 
-The architecture promotes low coupling, high cohesion, and dependency inversion through interface-based design.
+The architecture promotes low coupling, high cohesion, and separation of concerns through interface-based design.
 
 ---
 
@@ -28,7 +28,6 @@ The architecture promotes low coupling, high cohesion, and dependency inversion 
 - ASP.NET Core
 - Entity Framework Core
 - SQL Server
-- REST Services
 
 ### Frontend
 
@@ -37,12 +36,37 @@ The architecture promotes low coupling, high cohesion, and dependency inversion 
 - CSS3
 - JavaScript
 
-### DevOps & Tools
+### Development Tools
 
-- Docker
 - Git & GitHub
+- Docker (SQL Server container)
 - DBeaver
 - Visual Studio / JetBrains Rider
+
+---
+
+## User Roles
+
+The system defines two main user roles:
+
+### Administrator
+
+Administrators are responsible for managing the platform, including:
+
+- Storage unit management
+- Promotion management
+- Availability configuration
+- Administration of system information
+
+### Client
+
+Clients can interact with the platform to:
+
+- Browse available storage units
+- Check availability
+- Create reservations
+- Manage their bookings
+- Access their personal information
 
 ---
 
@@ -50,57 +74,59 @@ The architecture promotes low coupling, high cohesion, and dependency inversion 
 
 - Storage unit management
 - Reservation management
-- Availability calendar
+- Availability control
 - Promotion management
-- User administration
+- User management
+- Administrator and client functionalities
 - Business rule validation
-- Entity Framework Core migrations
-- SQL Server persistence
-- Responsive web interface
-- Separation between domain, business, and data layers
+- Entity Framework Core persistence
+- Database migrations
+- Separation between domain, business logic, and data access layers
 
 ---
 
-## Main Entities
-
-The system manages the following main domain concepts:
+## Main Domain Entities
 
 ### Storage Units
 
-Allows administrators to create and manage available storage spaces with information such as:
+Represents the available storage spaces in the system.
+
+Each unit contains information such as:
 
 - Storage area type
 - Size category
 - Climate control availability
 - Availability dates
-- Active promotions
+- Associated promotions
 
 ### Reservations
 
-Users can manage storage reservations according to:
+Allows clients to reserve storage units based on availability.
 
-- Available dates
+The reservation process considers:
+
 - Selected storage unit
+- Reservation dates
+- Client information
 - Applied promotions
-- Reservation status
 
 ### Promotions
 
-The system supports promotional rules associated with storage units, allowing administrators to define discounts and special offers.
+Allows administrators to define promotional benefits associated with storage units.
 
 ---
 
 ## Software Engineering Practices
 
+- Object-Oriented Programming
 - SOLID Principles
 - Layered Architecture
-- Repository Pattern
 - Dependency Injection
+- Repository Pattern
 - Entity Framework Core ORM
-- Domain-driven design concepts
 - Separation of Concerns
-- Clean Code conventions
-- Object-Oriented Programming principles
+- Domain Modeling
+- Clean Code practices
 
 ---
 
@@ -108,54 +134,52 @@ The system supports promotional rules associated with storage units, allowing ad
 
 The application uses **SQL Server** as the persistence layer.
 
-Database management is handled through:
+Database management is implemented using:
 
 - Entity Framework Core
 - Code First approach
-- Migrations
+- Database migrations
 - Entity relationships configuration
 - Fluent API mappings
 
 ---
 
-## Deployment
+## Execution Environment
 
-The application can be executed using Docker containers.
+The application is designed to run in a local development environment.
 
 ### Requirements
 
-- Docker Desktop
-- SQL Server container
 - .NET SDK
+- SQL Server
+- Entity Framework Core Tools
+- Visual Studio / JetBrains Rider
 
 ### Run the application
 
-1. Create and start the SQL Server container.
-2. Configure the database connection string.
-3. Apply Entity Framework migrations.
-4. Run the ASP.NET Core application.
+1. Configure the SQL Server connection string.
+2. Create the database using Entity Framework Core migrations.
+3. Apply the migrations.
+4. Run the application from the development environment.
 
-After deployment:
-
-- **Application:** http://localhost:xxxx
-- **Database:** SQL Server instance
+The application runs locally using the configured development server.
 
 ---
 
 ## Project Highlights
 
-- Full-stack application developed with .NET and Blazor
-- Layered architecture following SOLID principles
-- Entity Framework Core with SQL Server
-- Reservation management system
-- Storage availability management
-- Promotion system
-- Docker-based development environment
-- Clean separation between business logic and persistence
-- Object-oriented design
+- Full-stack web application developed with ASP.NET Core and Blazor
+- Layered architecture following software design principles
+- Object-oriented design applying SOLID principles
+- Entity Framework Core with SQL Server persistence
+- Storage reservation management system
+- Administrator and client functionalities
+- Domain-driven modeling
+- Repository-based data access
+- Local development environment
 
 ---
 
 ## Academic Context
 
-Developed as part of the **Application Design II** course at **Universidad ORT Uruguay**, applying software architecture principles, object-oriented programming, database design, and modern web development practices to build a complete management system.
+Developed as part of the **Application Design I** course at **Universidad ORT Uruguay**, applying object-oriented programming concepts, software design principles, database modeling, and layered architecture practices to design and implement a complete web application.
